@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4eee3">
+<title>A Letter for Stephanie</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap');
+:root{--paper:#f8f1e5;--ink:#493a34;--wine:#762d3b;--gold:#b99a68}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 35%,#fffaf1 0,#eee2d2 72%,#e5d5c2 100%);color:var(--ink);font-family:'Cormorant Garamond',serif;display:flex;align-items:center;justify-content:center;padding:28px 16px;overflow-x:hidden}
+.wrap{width:min(680px,100%);text-align:center}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#967c69;margin-bottom:12px}
+h1{font-weight:400;font-size:clamp(30px,6vw,44px);margin:0 0 10px}
+.subtitle{font-size:18px;color:#806d5e;margin:0 0 34px}
+.stage{height:320px;display:flex;align-items:center;justify-content:center;perspective:1100px;position:relative}
+.envelope{width:min(440px,92vw);height:260px;position:relative;cursor:pointer;filter:drop-shadow(0 18px 20px #5c463522);transition:transform .5s}
+.envelope:hover{transform:translateY(-5px)}
+.env-back{position:absolute;inset:0;background:#dfcdb6;border-radius:5px}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#eadbc6,#d8c3a8);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:4;border-radius:4px}
+.flap{position:absolute;inset:0;background:linear-gradient(135deg,#f1e4d2,#d9c3a7);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;z-index:5;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.seal{position:absolute;z-index:7;left:50%;top:53%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#a84f59,#762d3b 65%,#4d1c29);box-shadow:0 4px 8px #42202a55,inset 0 2px 4px #ffffff44;display:grid;place-items:center;color:#e8c9a0;font-family:'Great Vibes',cursive;font-size:31px;transition:opacity .4s,transform .5s}
+.seal:after{content:"";position:absolute;inset:5px;border:1px solid #d5b17e88;border-radius:50%}
+.letter{position:absolute;z-index:2;left:5%;top:8%;width:90%;height:84%;background:var(--paper);padding:22px 25px;text-align:left;box-shadow:0 3px 12px #59452b22;transform:translateY(0);transition:transform 1.2s .3s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.letter-small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a18b73;text-align:center}
+.letter-name{font-family:'Great Vibes',cursive;font-size:31px;color:var(--wine);text-align:center;margin-top:9px}
+.letter-rule{height:1px;background:#cbb89c;width:45%;margin:8px auto}
+.letter-preview{font-size:14px;line-height:1.3;text-align:center;color:#8a7968}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.5);pointer-events:none}
+.open .letter{transform:translateY(-150px);z-index:6}
+.instruction{font-size:15px;color:#806d5e;margin-top:5px;letter-spacing:.04em}
+.full-letter{display:none;max-width:590px;margin:22px auto 0;background:linear-gradient(145deg,#fffaf0,#f4eadb);padding:clamp(25px,6vw,48px);text-align:left;box-shadow:0 14px 40px #5c46351c;border:1px solid #e2d3bd;opacity:0;transform:translateY(16px)}
+.revealed .full-letter{display:block;animation:rise .9s .2s forwards}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+.to{font-family:'Great Vibes',cursive;font-size:38px;color:var(--wine);margin:0 0 18px}
+.message{font-size:clamp(18px,3.4vw,21px);line-height:1.55;white-space:pre-line}
+.signoff{font-family:'Great Vibes',cursive;font-size:38px;color:var(--wine);margin:20px 0 0;text-align:right}
+.signature{font-size:15px;letter-spacing:.12em;text-transform:uppercase;text-align:right;color:#8a755f;margin-top:2px}
+.footer{font-size:12px;color:#a18d78;margin-top:28px;letter-spacing:.1em}
+.again{border:1px solid #b99a68;background:transparent;color:#715a48;padding:9px 18px;border-radius:30px;font:inherit;font-size:15px;margin-top:18px;cursor:pointer}
+@media(max-width:480px){.stage{height:280px}.envelope{height:220px}.letter{padding:17px}.open .letter{transform:translateY(-120px)}.letter-name{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">A little note, just for you</div>
+  <h1>Something from the heart</h1>
+  <p class="subtitle">A small reminder of how much you mean to me.</p>
+  <section class="stage" aria-label="Sealed letter">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your letter">
+      <div class="env-back"></div>
+      <div class="letter">
+        <div class="letter-small">A personal note</div>
+        <div class="letter-name" id="previewName">Stephanie</div>
+        <div class="letter-rule"></div>
+        <div class="letter-preview">With appreciation, always.</div>
+      </div>
+      <div class="env-front"></div>
+      <div class="flap"></div>
+      <div class="seal">S</div>
+    </div>
+  </section>
+  <div class="instruction" id="instruction">Tap the wax seal to open your letter</div>
+  <article class="full-letter" id="fullLetter">
+    <p class="to" id="greeting">Dear Stephanie,</p>
+    <div class="message" id="message"></div>
+    <p class="signoff">With love,</p>
+    <div class="signature">Somtoo</div>
+  </article>
+  <div class="footer">WRITTEN WITH GRATITUDE · END OF YEAR</div>
+  <button class="again" id="again" hidden>Close letter</button>
+</main>
+<script>
+const params = new URLSearchParams(location.search);
+const recipient = (params.get('to') || 'Stephanie').trim().slice(0,60);
+document.title = `A Letter for ${recipient}`;
+document.getElementById('previewName').textContent = recipient;
+document.getElementById('greeting').textContent = `Dear ${recipient},`;
+const note = `As this year comes to an end, I want you to know that you have been the best thing that has happened to me this year.
+
+I genuinely appreciate you, your patience, and every effort you have made to help me become a better person. I may not always express it, but I see and value everything you do for me.
+
+I want you to know that I am committed to becoming the person you believe I can be. I will do my best to live up to your expectations, not just through words but through my actions.
+
+I also want to be someone who contributes meaningfully to your dreams. I want to support you, encourage you, help you grow and stand beside you as you pursue everything you desire.
+
+I don't just want us to be together; I want us to become better together. I want us to build, learn, achieve and grow side by side.
+
+Thank you for being part of my year and for making such a meaningful difference in my life.
+
+Here's to becoming better individually and building something beautiful together.`;
+const envelope = document.getElementById('envelope');
+const instruction = document.getElementById('instruction');
+const again = document.getElementById('again');
+let opened = false;
+function openLetter(){
+  if(opened) return;
+  opened = true;
+  envelope.classList.add('open');
+  instruction.textContent = 'A message written especially for you';
+  setTimeout(()=>{
+    document.body.classList.add('revealed');
+    document.getElementById('message').textContent = note;
+    again.hidden = false;
+  },1050);
+}
+function closeLetter(){
+  opened = false;
+  document.body.classList.remove('revealed');
+  envelope.classList.remove('open');
+  instruction.textContent = 'Tap the wax seal to open your letter';
+  again.hidden = true;
+}
+envelope.addEventListener('click',openLetter);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+again.addEventListener('click',closeLetter);
+</script>
+</body>
+</html>
