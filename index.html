@@ -104,7 +104,7 @@
       width: min(640px, calc(100vw - 54px));
       height: 118px;
       filter: drop-shadow(0 24px 24px #17050a78);
-      transition: height 1.65s cubic-bezier(.2, .72, .18, 1);
+      transition: height 3.2s cubic-bezier(.42, 0, .58, 1);
     }
 
     .scroll.open {
@@ -133,7 +133,7 @@
       clip-path: inset(0 0 100% 0);
       visibility: hidden;
       transition:
-        clip-path 1.7s cubic-bezier(.2, .72, .18, 1),
+        clip-path 3.3s cubic-bezier(.42, 0, .58, 1),
         opacity .65s ease,
         visibility 0s linear 1.7s;
     }
@@ -160,7 +160,7 @@
       clip-path: inset(0);
       visibility: visible;
       transition:
-        clip-path 1.7s cubic-bezier(.2, .72, .18, 1),
+        clip-path 3.3s cubic-bezier(.42, 0, .58, 1),
         opacity .65s ease,
         visibility 0s;
     }
@@ -470,7 +470,7 @@ Here's to becoming better individually and building something beautiful together
         scroll.classList.add('show-letter');
         parchment.setAttribute('aria-hidden', 'false');
         again.hidden = false;
-      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1150);
+      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2350);
     }
 
     function closeLetter() {
