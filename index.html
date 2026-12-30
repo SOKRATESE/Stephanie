@@ -1,85 +1,441 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4eee3">
-<title>A Letter for Stephanie</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap');
-:root{--paper:#f8f1e5;--ink:#493a34;--wine:#762d3b;--gold:#b99a68}
-*{box-sizing:border-box}
-body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 35%,#fffaf1 0,#eee2d2 72%,#e5d5c2 100%);color:var(--ink);font-family:'Cormorant Garamond',serif;display:flex;align-items:center;justify-content:center;padding:28px 16px;overflow-x:hidden}
-.wrap{width:min(680px,100%);text-align:center}
-.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#967c69;margin-bottom:12px}
-h1{font-weight:400;font-size:clamp(30px,6vw,44px);margin:0 0 10px}
-.subtitle{font-size:18px;color:#806d5e;margin:0 0 34px}
-.stage{height:320px;display:flex;align-items:center;justify-content:center;perspective:1100px;position:relative}
-.envelope{width:min(440px,92vw);height:260px;position:relative;cursor:pointer;filter:drop-shadow(0 18px 20px #5c463522);transition:transform .5s}
-.envelope:hover{transform:translateY(-5px)}
-.env-back{position:absolute;inset:0;background:#dfcdb6;border-radius:5px}
-.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#eadbc6,#d8c3a8);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:4;border-radius:4px}
-.flap{position:absolute;inset:0;background:linear-gradient(135deg,#f1e4d2,#d9c3a7);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;z-index:5;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.seal{position:absolute;z-index:7;left:50%;top:53%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#a84f59,#762d3b 65%,#4d1c29);box-shadow:0 4px 8px #42202a55,inset 0 2px 4px #ffffff44;display:grid;place-items:center;color:#e8c9a0;font-family:'Great Vibes',cursive;font-size:31px;transition:opacity .4s,transform .5s}
-.seal:after{content:"";position:absolute;inset:5px;border:1px solid #d5b17e88;border-radius:50%}
-.letter{position:absolute;z-index:2;left:5%;top:8%;width:90%;height:84%;background:var(--paper);padding:22px 25px;text-align:left;box-shadow:0 3px 12px #59452b22;transform:translateY(0);transition:transform 1.2s .3s cubic-bezier(.2,.7,.2,1);overflow:hidden}
-.letter-small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a18b73;text-align:center}
-.letter-name{font-family:'Great Vibes',cursive;font-size:31px;color:var(--wine);text-align:center;margin-top:9px}
-.letter-rule{height:1px;background:#cbb89c;width:45%;margin:8px auto}
-.letter-preview{font-size:14px;line-height:1.3;text-align:center;color:#8a7968}
-.open .flap{transform:rotateX(180deg);z-index:1}
-.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.5);pointer-events:none}
-.open .letter{transform:translateY(-150px);z-index:6}
-.instruction{font-size:15px;color:#806d5e;margin-top:5px;letter-spacing:.04em}
-.full-letter{display:none;max-width:590px;margin:22px auto 0;background:linear-gradient(145deg,#fffaf0,#f4eadb);padding:clamp(25px,6vw,48px);text-align:left;box-shadow:0 14px 40px #5c46351c;border:1px solid #e2d3bd;opacity:0;transform:translateY(16px)}
-.revealed .full-letter{display:block;animation:rise .9s .2s forwards}
-@keyframes rise{to{opacity:1;transform:translateY(0)}}
-.to{font-family:'Great Vibes',cursive;font-size:38px;color:var(--wine);margin:0 0 18px}
-.message{font-size:clamp(18px,3.4vw,21px);line-height:1.55;white-space:pre-line}
-.signoff{font-family:'Great Vibes',cursive;font-size:38px;color:var(--wine);margin:20px 0 0;text-align:right}
-.signature{font-size:15px;letter-spacing:.12em;text-transform:uppercase;text-align:right;color:#8a755f;margin-top:2px}
-.footer{font-size:12px;color:#a18d78;margin-top:28px;letter-spacing:.1em}
-.again{border:1px solid #b99a68;background:transparent;color:#715a48;padding:9px 18px;border-radius:30px;font:inherit;font-size:15px;margin-top:18px;cursor:pointer}
-@media(max-width:480px){.stage{height:280px}.envelope{height:220px}.letter{padding:17px}.open .letter{transform:translateY(-120px)}.letter-name{font-size:27px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a101d">
+  <meta name="description" content="A handwritten letter, sealed with love.">
+  <link rel="icon" href="data:,">
+  <title>A Letter for Stephanie</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --wine: #4a101d;
+      --wine-deep: #260811;
+      --crimson: #781d30;
+      --gold: #d7b66f;
+      --gold-light: #f0d99b;
+      --ink: #482b25;
+      --paper: #f4e7c9;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-width: 320px; background: var(--wine-deep); }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 48px 20px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      color: #f6e8c8;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 30%, #812539 0, #571421 42%, #310a13 100%);
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      content: "";
+      opacity: .14;
+      background-image:
+        repeating-linear-gradient(117deg, transparent 0 3px, #f8dca006 4px, transparent 5px 9px),
+        radial-gradient(ellipse at 15% 16%, #f5d9921c, transparent 42%),
+        radial-gradient(ellipse at 86% 78%, #07020752, transparent 50%);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(760px, 100%);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .page::before {
+      position: absolute;
+      inset: -25px -20px;
+      z-index: -1;
+      border: 1px solid #d6b66e38;
+      content: "";
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 15px;
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #f7e8c5;
+      font-size: clamp(34px, 7vw, 57px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      text-shadow: 0 3px 18px #17050a75;
+    }
+
+    .subtitle {
+      margin: 13px 0 34px;
+      color: #e6c997;
+      font-size: clamp(15px, 2.8vw, 18px);
+      font-style: italic;
+    }
+
+    .stage {
+      display: grid;
+      place-items: start center;
+      width: 100%;
+      min-height: 138px;
+    }
+
+    .scroll {
+      position: relative;
+      width: min(640px, calc(100vw - 54px));
+      height: 118px;
+      filter: drop-shadow(0 24px 24px #17050a78);
+      transition: height 1.65s cubic-bezier(.2, .72, .18, 1);
+    }
+
+    .scroll.open {
+      height: var(--expanded-height, 760px);
+    }
+
+    .parchment {
+      position: absolute;
+      z-index: 1;
+      top: 17px;
+      right: 18px;
+      left: 18px;
+      height: auto;
+      padding: clamp(34px, 7vw, 62px) clamp(24px, 8vw, 70px) clamp(40px, 7vw, 60px);
+      overflow: hidden;
+      color: var(--ink);
+      text-align: left;
+      background:
+        radial-gradient(ellipse at 8% 12%, #fff8dfc9, transparent 36%),
+        radial-gradient(ellipse at 92% 91%, #b9955d1c, transparent 38%),
+        repeating-linear-gradient(0deg, #73512808 0 1px, transparent 1px 5px),
+        linear-gradient(105deg, #e8d6ae, #f5e9cd 12%, #f3e7c9 88%, #dfc99e);
+      border: 1px solid #ac8952;
+      box-shadow: inset 0 0 32px #8f69301a, 0 8px 18px #21100b45;
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+      visibility: hidden;
+      transition:
+        clip-path 1.7s cubic-bezier(.2, .72, .18, 1),
+        opacity .65s ease,
+        visibility 0s linear 1.7s;
+    }
+
+    .parchment::before {
+      position: absolute;
+      inset: 9px;
+      border: 1px solid #9a77483d;
+      content: "";
+      pointer-events: none;
+    }
+
+    .parchment::after {
+      position: absolute;
+      inset: 16px;
+      border-top: 1px solid #a8875338;
+      border-bottom: 1px solid #a8875338;
+      content: "";
+      pointer-events: none;
+    }
+
+    .open .parchment {
+      opacity: 1;
+      clip-path: inset(0);
+      visibility: visible;
+      transition:
+        clip-path 1.7s cubic-bezier(.2, .72, .18, 1),
+        opacity .65s ease,
+        visibility 0s;
+    }
+
+    .letter-copy {
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity .65s ease;
+    }
+
+    .open.show-letter .letter-copy { opacity: 1; }
+
+    .letter-mark {
+      margin: 0 0 23px;
+      color: #977445;
+      font-size: 10px;
+      letter-spacing: .3em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .letter-mark::after {
+      display: block;
+      width: 72px;
+      height: 1px;
+      margin: 13px auto 0;
+      background: linear-gradient(90deg, transparent, #a3824e, transparent);
+      content: "";
+    }
+
+    .to {
+      margin: 0 0 22px;
+      color: #732235;
+      font-family: "Brush Script MT", "Segoe Script", "URW Chancery L", cursive;
+      font-size: clamp(34px, 8vw, 47px);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .message {
+      color: #4c3028;
+      font-size: clamp(16px, 2.7vw, 19px);
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    .signoff {
+      margin: 30px 0 0;
+      color: #732235;
+      font-family: "Brush Script MT", "Segoe Script", "URW Chancery L", cursive;
+      font-size: clamp(30px, 7vw, 39px);
+      line-height: 1.2;
+      text-align: right;
+    }
+
+    .signature {
+      margin-top: 6px;
+      color: #795b3b;
+      font-size: 12px;
+      letter-spacing: .2em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .roller {
+      position: absolute;
+      right: 0;
+      left: 0;
+      z-index: 4;
+      height: 28px;
+      border: 1px solid #f0d99b;
+      border-radius: 999px;
+      background:
+        linear-gradient(180deg, #fff0b8 0%, #d2ae61 13%, #f7e2a0 29%, #b88d42 52%, #e8cb7d 73%, #946b31 88%, #f3d996 100%);
+      box-shadow: inset 0 2px 3px #fff8d8a6, inset 0 -3px 4px #57381191, 0 3px 5px #1c090b85;
+    }
+
+    .roller::before,
+    .roller::after {
+      position: absolute;
+      top: -5px;
+      width: 38px;
+      height: 36px;
+      border: 1px solid #e8d08c;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 35% 25%, #fff2bd, transparent 40%),
+        linear-gradient(90deg, #9a7032, #e6c879 28%, #ba914b 70%, #f0d995);
+      box-shadow: inset 0 0 4px #68482199, 0 2px 4px #1e0a0c66;
+      content: "";
+    }
+
+    .roller::before { left: -10px; }
+    .roller::after { right: -10px; }
+
+    .roller-top { top: 17px; }
+    .roller-bottom { bottom: 17px; }
+
+    .seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 8;
+      display: grid;
+      width: 78px;
+      height: 78px;
+      place-items: center;
+      border: 1px solid #d58a70;
+      border-radius: 46% 52% 47% 54%;
+      color: #f0d99b;
+      background:
+        radial-gradient(circle at 34% 25%, #c95758 0, #a72c3a 33%, #741b2c 70%, #4b101d 100%);
+      box-shadow: inset 2px 3px 6px #f7a08773, inset -4px -5px 8px #3d0b1880, 0 7px 12px #280912a6;
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: 38px;
+      text-shadow: 0 2px 2px #4c101d;
+      transform: translate(-50%, -50%) rotate(-7deg);
+      transition: opacity .4s ease, transform .55s cubic-bezier(.2, .8, .2, 1);
+      pointer-events: none;
+    }
+
+    .seal::before {
+      position: absolute;
+      inset: 7px;
+      border: 1px solid #e6c9878c;
+      border-radius: 50%;
+      content: "";
+    }
+
+    .seal::after {
+      position: absolute;
+      inset: 13px;
+      border: 1px dotted #e6c98780;
+      border-radius: 50%;
+      content: "";
+    }
+
+    .open .seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(18deg) scale(.3);
+    }
+
+    .scroll-trigger {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 20px;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .scroll-trigger:focus-visible,
+    .again:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 6px;
+    }
+
+    .scroll-trigger[hidden] { display: none; }
+
+    .instruction {
+      margin: 4px 0 0;
+      color: #e8d2a4;
+      font-size: 14px;
+      letter-spacing: .07em;
+    }
+
+    .instruction::before,
+    .instruction::after {
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      margin: 0 11px 4px;
+      background: linear-gradient(90deg, transparent, #d7b66f);
+      content: "";
+    }
+
+    .instruction::after { transform: rotate(180deg); }
+
+    .again {
+      margin: 25px 0 0;
+      padding: 10px 20px;
+      border: 1px solid #d7b66f9c;
+      border-radius: 999px;
+      color: #f4dfb1;
+      background: #571421;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .again:hover {
+      border-color: var(--gold-light);
+      background: #6d192b;
+    }
+
+    .again[hidden] { display: none; }
+
+    .footer {
+      margin: 36px 0 0;
+      color: #c9a977a6;
+      font-size: 10px;
+      letter-spacing: .22em;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 38px 15px 28px; }
+      .page::before { inset: -15px -5px; }
+      .subtitle { margin-bottom: 27px; }
+      .stage { min-height: 130px; }
+      .scroll { width: calc(100vw - 48px); }
+      .parchment {
+        right: 13px;
+        left: 13px;
+        padding: 36px 25px 40px;
+      }
+      .parchment::before { inset: 7px; }
+      .parchment::after { inset: 13px; }
+      .message { line-height: 1.7; }
+      .seal { width: 70px; height: 70px; }
+      .footer { margin-top: 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="kicker">A little note, just for you</div>
-  <h1>Something from the heart</h1>
-  <p class="subtitle">A small reminder of how much you mean to me.</p>
-  <section class="stage" aria-label="Sealed letter">
-    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your letter">
-      <div class="env-back"></div>
-      <div class="letter">
-        <div class="letter-small">A personal note</div>
-        <div class="letter-name" id="previewName">Stephanie</div>
-        <div class="letter-rule"></div>
-        <div class="letter-preview">With appreciation, always.</div>
+  <main class="page">
+    <header>
+      <p class="eyebrow">A keepsake, sealed just for you</p>
+      <h1>A Letter from the Heart</h1>
+      <p class="subtitle">A little something written with all my love.</p>
+    </header>
+
+    <section class="stage" aria-label="Your sealed letter">
+      <div class="scroll" id="scroll">
+        <article class="parchment" id="parchment" aria-hidden="true">
+          <div class="letter-copy" id="letterCopy">
+            <p class="letter-mark">A personal letter</p>
+            <p class="to" id="greeting">Dear Stephanie,</p>
+            <div class="message" id="message"></div>
+            <p class="signoff">With love,</p>
+            <div class="signature">Somtoo</div>
+          </div>
+        </article>
+        <div class="roller roller-top" aria-hidden="true"></div>
+        <div class="roller roller-bottom" aria-hidden="true"></div>
+        <div class="seal" id="seal" aria-hidden="true">S</div>
+        <button class="scroll-trigger" id="scrollTrigger" type="button" aria-label="Tap to unroll your letter" aria-expanded="false"></button>
       </div>
-      <div class="env-front"></div>
-      <div class="flap"></div>
-      <div class="seal">S</div>
-    </div>
-  </section>
-  <div class="instruction" id="instruction">Tap the wax seal to open your letter</div>
-  <article class="full-letter" id="fullLetter">
-    <p class="to" id="greeting">Dear Stephanie,</p>
-    <div class="message" id="message"></div>
-    <p class="signoff">With love,</p>
-    <div class="signature">Somtoo</div>
-  </article>
-  <div class="footer">WRITTEN WITH GRATITUDE · END OF YEAR</div>
-  <button class="again" id="again" hidden>Close letter</button>
-</main>
-<script>
-const params = new URLSearchParams(location.search);
-const recipient = (params.get('to') || 'Stephanie').trim().slice(0,60);
-document.title = `A Letter for ${recipient}`;
-document.getElementById('previewName').textContent = recipient;
-document.getElementById('greeting').textContent = `Dear ${recipient},`;
-const note = `As this year comes to an end, I want you to know that you have been the best thing that has happened to me this year.
+    </section>
+
+    <p class="instruction" id="instruction">Tap to unroll your letter</p>
+    <button class="again" id="again" type="button" hidden>Roll the letter closed</button>
+    <p class="footer">WRITTEN WITH GRATITUDE · END OF YEAR</p>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const recipient = (params.get('to') || 'Stephanie').trim().slice(0, 60) || 'Stephanie';
+    document.title = `A Letter for ${recipient}`;
+    document.getElementById('greeting').textContent = `Dear ${recipient},`;
+    document.getElementById('seal').textContent = recipient.charAt(0).toUpperCase();
+
+    const note = `As this year comes to an end, I want you to know that you have been the best thing that has happened to me this year.
 
 I genuinely appreciate you, your patience, and every effort you have made to help me become a better person. I may not always express it, but I see and value everything you do for me.
 
@@ -92,31 +448,46 @@ I don't just want us to be together; I want us to become better together. I want
 Thank you for being part of my year and for making such a meaningful difference in my life.
 
 Here's to becoming better individually and building something beautiful together.`;
-const envelope = document.getElementById('envelope');
-const instruction = document.getElementById('instruction');
-const again = document.getElementById('again');
-let opened = false;
-function openLetter(){
-  if(opened) return;
-  opened = true;
-  envelope.classList.add('open');
-  instruction.textContent = 'A message written especially for you';
-  setTimeout(()=>{
-    document.body.classList.add('revealed');
-    document.getElementById('message').textContent = note;
-    again.hidden = false;
-  },1050);
-}
-function closeLetter(){
-  opened = false;
-  document.body.classList.remove('revealed');
-  envelope.classList.remove('open');
-  instruction.textContent = 'Tap the wax seal to open your letter';
-  again.hidden = true;
-}
-envelope.addEventListener('click',openLetter);
-envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
-again.addEventListener('click',closeLetter);
-</script>
+
+    const scroll = document.getElementById('scroll');
+    const parchment = document.getElementById('parchment');
+    const trigger = document.getElementById('scrollTrigger');
+    const instruction = document.getElementById('instruction');
+    const again = document.getElementById('again');
+    let opened = false;
+    let revealTimer;
+
+    function openLetter() {
+      if (opened) return;
+      opened = true;
+      document.getElementById('message').textContent = note;
+      scroll.style.setProperty('--expanded-height', `${parchment.scrollHeight + 35}px`);
+      scroll.classList.add('open');
+      trigger.setAttribute('aria-expanded', 'true');
+      trigger.hidden = true;
+      instruction.textContent = 'Your letter, written especially for you';
+      revealTimer = window.setTimeout(() => {
+        scroll.classList.add('show-letter');
+        parchment.setAttribute('aria-hidden', 'false');
+        again.hidden = false;
+      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1150);
+    }
+
+    function closeLetter() {
+      if (!opened) return;
+      opened = false;
+      window.clearTimeout(revealTimer);
+      scroll.classList.remove('show-letter', 'open');
+      parchment.setAttribute('aria-hidden', 'true');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.hidden = false;
+      instruction.textContent = 'Tap to unroll your letter';
+      again.hidden = true;
+      trigger.focus();
+    }
+
+    trigger.addEventListener('click', openLetter);
+    again.addEventListener('click', closeLetter);
+  </script>
 </body>
 </html>
